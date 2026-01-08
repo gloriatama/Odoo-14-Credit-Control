@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_sale_order_credit_control_form" model="ir.ui.view">
+        <field name="name">sale.order.credit.control.form</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+
+            <!-- Credit Approval buttons -->
+            <xpath expr="//header" position="inside">
+
+                <button name="action_credit_approve"
+                        type="object"
+                        string="Approve Credit"
+                        class="btn-primary"
+                        attrs="{'invisible': [('credit_state', '!=', 'to_approve')]}"/>
+
+                <button name="action_credit_reject"
+                        type="object"
+                        string="Reject Credit"
+                        class="btn-secondary"
+                        attrs="{'invisible': [('credit_state', '!=', 'to_approve')]}"/>
+            </xpath>
+
+            <!-- Credit info panel -->
+            <xpath expr="//sheet/notebook" position="before">
+                <group string="Credit Control"
+                       attrs="{'invisible': [('credit_state', '=', 'ok')]}">
+
+                    <field name="credit_state" readonly="1"/>
+                    <field name="credit_approved_by" readonly="1"/>
+                    <field name="credit_approved_date" readonly="1"/>
+
+                </group>
+            </xpath>
+
+            <!-- Notes Admin -->
+            <xpath expr="//sheet/notebook" position="inside">
+                <page string="Credit Notes"
+                        groups="custom_credit.group_credit_approver">
+                    <group>
+                        <field name="credit_approval_note"
+                                nolabel="1"
+                                placeholder="Wajib diisi sebelum credit di approve"
+                                attrs="{'readonly': [('credit_state', '!=', 'to_approve')]}"/>
+                    </group>
+                </page>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>
